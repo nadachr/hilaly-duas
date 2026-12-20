@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "duas": [
+    {
+      "id": "iftar",
+      "moment": "iftar",
+      "scene": "iftar",
+      "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+      "th": {
+        "title": "ดุอาอ์ละศีลอด",
+        "reading": "ซะฮะบัซ-เซาะมะอ์ วับตัลลัต อัล-อุรูก วะสะบะตัล อัจญ์รู อินชาอัลลอฮ์",
+        "meaning": "ความกระหายได้หมดไปแล้ว เส้นเลือดต่างๆ ได้ชุ่มชื่นแล้ว และผลบุญได้ถูกบันทึกไว้แล้ว หากอัลลอฮ์ทรงประสงค์"
+      },
+      "en": {
+        "title": "Dua for breaking the fast",
+        "reading": "Dhahaba az-zama'u wabtallatil-'uruqu, wa thabatal-ajru in sha' Allah",
+        "meaning": "The thirst is gone, the veins are moistened, and the reward is certain, if Allah wills."
+      }
+    },
+    {
+      "id": "afterAdhan",
+      "moment": "adhan",
+      "scene": "masjid",
+      "arabic": "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَّحْمُودًا الَّذِي وَعَدْتَهُ",
+      "th": {
+        "title": "ดุอาอ์หลังรับอะซาน",
+        "reading": "อัลลอฮุมมะ ร็อบบะ ฮาธิฮิด-ดะอ์วะติต-ตามมะฮ์ วัศ-เศาะลาติล-กออิมะฮ์ อาติ มุฮัมมะดะนิล-วะซีละตะ วัล-ฟะดีละฮ์ วับอะษฮุ มะกอมัน มะฮ์มูดา อัลละซี วะอัตตะฮ์",
+        "meaning": "โอ้ อัลลอฮ์ ผู้ทรงเป็นพระเจ้าแห่งคำเรียกร้องอันสมบูรณ์นี้ และการละหมาดที่กำลังจะตั้งขึ้น โปรดประทานอัล-วะซีละฮ์ (ตำแหน่งสูงสุดในสวรรค์) และความประเสริฐแก่มุฮัมมัด และโปรดให้ท่านอยู่ในตำแหน่งอันน่าสรรเสริญตามที่พระองค์ทรงสัญญาไว้แก่ท่าน"
+      },
+      "en": {
+        "title": "After the Adhan",
+        "reading": "Allahumma rabba hadhihid-da'watit-tammah, was-salatil-qa'imah, ati Muhammadanil-wasilata wal-fadilah, wab'ath-hu maqaman mahmudanil-ladhi wa'adtah",
+        "meaning": "O Allah, Lord of this perfect call and of the prayer about to be established, grant Muhammad al-Wasilah and al-Fadilah, and raise him to the praised station that You have promised him."
+      }
+    },
+    {
+      "id": "morning",
+      "moment": "morning",
+      "scene": "morning",
+      "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+      "th": {
+        "title": "ดุอาอ์ยามเช้า",
+        "reading": "อัลลอฮุมมะ บิกะ อัศบะห์นา วะบิกะ อัมสัยนา วะบิกะ นะห์ยา วะบิกะ นะมูตุ วะอิลัยกัน นุชูร",
+        "meaning": "โอ้อัลลอฮ์ ด้วยพระองค์เราได้เข้าสู่ยามเช้า ด้วยพระองค์เราได้เข้าสู่ยามเย็น ด้วยพระองค์เรามีชีวิต ด้วยพระองค์เราตาย และยังพระองค์คือการฟื้นคืนชีพ"
+      },
+      "en": {
+        "title": "Morning Supplication",
+        "reading": "Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu, wa ilaykan-nushur",
+        "meaning": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection."
+      }
+    },
+    {
+      "id": "afternoon",
+      "moment": "evening",
+      "scene": "evening",
+      "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
+      "th": {
+        "title": "ดุอาอ์ยามเย็น",
+        "reading": "อัลลอฮุมมะ บิกะ อัมสัยนา วะบิกะ อัศบะห์นา วะบิกะ นะห์ยา วะบิกะ นะมูตุ วะอิลัยกัล มะศีร",
+        "meaning": "โอ้อัลลอฮ์ ด้วยพระองค์เราได้เข้าสู่ยามเย็น ด้วยพระองค์เราได้เข้าสู่ยามเช้า ด้วยพระองค์เรามีชีวิต ด้วยพระองค์เราตาย และยังพระองค์คือที่กลับไป"
+      },
+      "en": {
+        "title": "Afternoon Supplication",
+        "reading": "Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir",
+        "meaning": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return."
+      }
+    },
+    {
+      "id": "beforeSleep",
+      "moment": "night",
+      "scene": "sleep",
+      "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "th": {
+        "title": "ดุอาอ์เข้านอน",
+        "reading": "บิสมิกัล-ลอฮุมมะ อะมูตุ วะอะห์ยา",
+        "meaning": "ด้วยพระนามของพระองค์ โอ้อัลลอฮ์ ข้าพระองค์ตายและมีชีวิต"
+      },
+      "en": {
+        "title": "Before sleeping",
+        "reading": "Bismika Allahumma amutu wa ahya",
+        "meaning": "In Your name, O Allah, I die and I live."
+      }
+    },
+    {
+      "id": "steadfastHeart",
+      "moment": "midday",
+      "scene": "heart",
+      "arabic": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ",
+      "th": {
+        "title": "ดุอาอ์ขอให้หัวใจมั่นคง",
+        "reading": "ยา มุก็อลลิบัล-กุลูบ ซับบิต ก็อลบี อะลา ดีนิกะ",
+        "meaning": "โอ้ผู้ทรงพลิกผันจิตใจทั้งหลาย โปรดทรงทำให้จิตใจของข้าพระองค์มั่นคงอยู่บนศาสนาของพระองค์ด้วยเถิด"
+      },
+      "en": {
+        "title": "For a Steadfast Heart",
+        "reading": "Ya Muqallibal-qulub, thabbit qalbi 'ala dinik",
+        "meaning": "O Turner of hearts, keep my heart firm upon Your religion."
+      }
+    },
+    {
+      "id": "forEase",
+      "scene": "path",
+      "arabic": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا",
+      "th": {
+        "title": "ดุอาอ์ขอความง่ายดาย",
+        "reading": "อัลลอฮุมมะ ลา ซะฮ์ละ อิลลา มา ญะอัลตะฮู ซะฮ์ลัน วะอันตะ ตัจญ์อะลุล-ฮัซนะ อิซา ชิอ์ตะ ซะฮ์ลัน",
+        "meaning": "โอ้อัลลอฮ์ ไม่มีสิ่งใดง่ายดายนอกจากสิ่งที่พระองค์ทรงทำให้มันง่าย และพระองค์ทรงทำให้เรื่องยากลำบากง่ายขึ้นได้หากทรงประสงค์"
+      },
+      "en": {
+        "title": "Dua for ease",
+        "reading": "Allahumma la sahla illa ma ja'altahu sahla, wa anta taj'alul-hazna idha shi'ta sahla",
+        "meaning": "O Allah, there is nothing easy except what You make easy, and You make the difficult easy if You will."
+      }
+    }
+  ]
+}
