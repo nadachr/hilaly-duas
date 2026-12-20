@@ -1,0 +1,27 @@
+name: ตรวจ duas.json
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ตรวจไฟล์ และเทียบ version กับรุ่นก่อน
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          previous=""
+          if [ -n "$BASE" ] && git cat-file -e "$BASE:duas.json" 2>/dev/null; then
+            git show "$BASE:duas.json" > "$RUNNER_TEMP/previous.json"
+            previous="$RUNNER_TEMP/previous.json"
+          fi
+          python3 scripts/validate.py duas.json $previous

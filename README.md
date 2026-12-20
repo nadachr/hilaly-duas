@@ -16,3 +16,15 @@
 - `moment` ต้องเป็น `morning`, `midday`, `evening`, `night`, `adhan` หรือ `iftar` และแต่ละช่วงมีได้บทเดียว
 - ต้องมีบทที่ `moment` เป็น `iftar` เสมอ
 - `scene` เลือกได้จาก `iftar`, `masjid`, `morning`, `evening`, `sleep`, `heart`, `path` (ไม่รู้จัก = ใช้ภาพละศีลอด)
+
+## ตรวจไฟล์
+
+GitHub Action ตรวจ `duas.json` ทุกครั้งที่ push หรือเปิด pull request ด้วย `scripts/validate.py` โดยใช้กฎข้างบน และเช็กด้วยว่าเนื้อหาที่เปลี่ยนมีการเพิ่ม `version` แล้ว
+
+ตรวจในเครื่องก่อน push ได้:
+
+```sh
+python3 scripts/validate.py duas.json
+```
+
+ถ้า push ตรงเข้า `main` ไฟล์จะขึ้นให้แอปโหลดทันที ก่อน Action ตรวจเสร็จ ถ้าอยากให้ตรวจก่อนขึ้นจริง ให้แก้ใน branch แล้วเปิด pull request
