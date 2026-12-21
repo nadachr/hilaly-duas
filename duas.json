@@ -1,20 +1,23 @@
 {
-  "version": 2,
+  "version": 3,
   "categories": [
     {
       "id": "daily",
       "th": "ประจำวัน",
-      "en": "Daily"
+      "en": "Daily",
+      "color": "#EFA9A8"
     },
     {
       "id": "ramadan",
       "th": "รอมฎอน",
-      "en": "Ramadan"
+      "en": "Ramadan",
+      "color": "#FFD36B"
     },
     {
       "id": "heart",
       "th": "จิตใจ",
-      "en": "The heart"
+      "en": "The heart",
+      "color": "#B4A6E8"
     }
   ],
   "duas": [
