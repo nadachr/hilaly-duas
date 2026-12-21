@@ -18,6 +18,9 @@ LANGUAGES = ["th", "en"]
 TEXT_FIELDS = ["title", "reading", "meaning"]
 MOMENTS = ["morning", "midday", "evening", "night", "adhan", "iftar"]
 
+# สีประจำหมวด — ตรงกับ parseHexColor ในแอป
+COLOR = re.compile(r"^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+
 # ภาพ — ตรงกับ DuaFeed ในแอป
 SCENE_NAME = re.compile(r"^[A-Za-z0-9_-]+$")
 MAX_SCENE_BYTES = 256 * 1024
@@ -143,6 +146,11 @@ def check_categories(categories, errors):
         for language in LANGUAGES:
             if not is_text(category.get(language)):
                 errors.append(f"{where}: ไม่มีชื่อภาษา {language}")
+        color = category.get("color")
+        if color is not None and not (
+            isinstance(color, str) and COLOR.match(color)
+        ):
+            errors.append(f'{where}: สี "{color}" ต้องเป็น #RRGGBB หรือ #AARRGGBB')
     return ids
 
 
