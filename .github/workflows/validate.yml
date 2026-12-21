@@ -15,13 +15,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: ตรวจไฟล์ และเทียบ version กับรุ่นก่อน
+      - name: ตรวจไฟล์และภาพ และเทียบ version กับรุ่นก่อน
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           previous=""
+          scenes_changed=""
           if [ -n "$BASE" ] && git cat-file -e "$BASE:duas.json" 2>/dev/null; then
             git show "$BASE:duas.json" > "$RUNNER_TEMP/previous.json"
             previous="$RUNNER_TEMP/previous.json"
+            # ภาพเปลี่ยน — ต้องเพิ่ม version ด้วย (แอปโหลดภาพเฉพาะตอนเจอ version ใหม่)
+            git diff --quiet "$BASE" HEAD -- scenes/ || scenes_changed="--scenes-changed"
           fi
-          python3 scripts/validate.py duas.json $previous
+          python3 scripts/validate.py duas.json $previous $scenes_changed

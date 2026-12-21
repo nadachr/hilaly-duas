@@ -1,19 +1,36 @@
-"""ตรวจ duas.json ตามกฎเดียวกับที่แอป Hilaly ใช้ (DuaBook.fromJson)
+"""ตรวจ duas.json และภาพใน scenes/ ตามกฎเดียวกับที่แอป Hilaly ใช้ (DuaBook.fromJson, DuaFeed)
 
 ไฟล์ที่ไม่ผ่าน แอปจะไม่ใช้ทั้งชุด (เงียบ ๆ) — ตรวจที่นี่ก่อนให้รู้ตัว
 
-    python3 scripts/validate.py duas.json [ไฟล์รุ่นก่อน]
+    python3 scripts/validate.py duas.json [ไฟล์รุ่นก่อน] [--scenes-changed]
 
 ใส่ไฟล์รุ่นก่อนด้วย: เนื้อหาเปลี่ยนแต่ version ไม่เพิ่ม = ไม่ผ่าน (แอปจะไม่ใช้ชุดใหม่)
+--scenes-changed: ภาพใน scenes/ เปลี่ยน — ต้องเพิ่ม version เหมือนกัน (แอปโหลดภาพเฉพาะตอนเจอ version ใหม่)
 """
 
 import json
+import os
+import re
 import sys
+import xml.etree.ElementTree as ET
 
 LANGUAGES = ["th", "en"]
 TEXT_FIELDS = ["title", "reading", "meaning"]
 MOMENTS = ["morning", "midday", "evening", "night", "adhan", "iftar"]
-SCENES = ["iftar", "masjid", "morning", "evening", "sleep", "heart", "path"]
+
+# ภาพ — ตรงกับ DuaFeed ในแอป
+SCENE_NAME = re.compile(r"^[A-Za-z0-9_-]+$")
+MAX_SCENE_BYTES = 256 * 1024
+SCENE_RATIO = 1.9
+# flutter_svg ไม่วาด หรือไม่ควรอยู่ในภาพ — ส่วนนั้นจะหายไปเฉย ๆ
+FORBIDDEN = {
+    "filter": "blur/เงา/filter (flutter_svg ไม่วาด — ใช้ radial gradient แทน)",
+    "image": "รูปฝัง (ให้เป็น vector ทั้งหมด)",
+    "text": "ตัวอักษร (แปลงเป็น outline ก่อน)",
+    "foreignObject": "foreignObject",
+    "script": "script",
+    "style": "<style> (ใส่สีเป็น attribute ของแต่ละชิ้นแทน)",
+}
 
 
 def load(path):
@@ -32,7 +49,7 @@ def is_text(value):
 def check(book):
     errors = []
     if not isinstance(book, dict):
-        return ["ทั้งไฟล์ต้องเป็น object { \"version\": …, \"duas\": [ … ] }"]
+        return ["ทั้งไฟล์ต้องเป็น object { \"version\": …, \"duas\": [ … ] }"], {}
 
     version = book.get("version")
     if not is_int(version) or version < 1:
@@ -42,10 +59,11 @@ def check(book):
 
     duas = book.get("duas")
     if not isinstance(duas, list) or not duas:
-        return errors + ["duas ต้องเป็น list และมีอย่างน้อยหนึ่งบท"]
+        return errors + ["duas ต้องเป็น list และมีอย่างน้อยหนึ่งบท"], {}
 
     ids = {}
     moments = {}
+    scenes = {}
     for index, dua in enumerate(duas):
         where = f"บทที่ {index + 1}"
         if not isinstance(dua, dict):
@@ -86,46 +104,118 @@ def check(book):
                 moments[moment] = index + 1
 
         scene = dua.get("scene")
-        if scene is not None and scene not in SCENES:
-            errors.append(
-                f'{where}: ไม่มีภาพ "{scene}" — ใช้ได้: {", ".join(SCENES)}'
-            )
+        if scene is not None:
+            if not isinstance(scene, str) or not SCENE_NAME.match(scene):
+                errors.append(
+                    f'{where}: ชื่อภาพ "{scene}" ใช้ได้แค่ตัวอักษรอังกฤษ ตัวเลข - _'
+                )
+            else:
+                scenes.setdefault(scene, where)
 
     if "iftar" not in moments:
         errors.append('ต้องมีบทที่ "moment": "iftar" (แจ้งเตือนละศีลอดใช้บทนี้)')
+    return errors, scenes
+
+
+def local_name(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
+def check_scene(path, name):
+    """ภาพหนึ่งไฟล์ — คืนรายการปัญหา"""
+    where = f"scenes/{name}.svg"
+    if not os.path.isfile(path):
+        return [f"{where}: ไม่มีไฟล์"]
+    if os.path.getsize(path) > MAX_SCENE_BYTES:
+        return [f"{where}: ใหญ่เกิน {MAX_SCENE_BYTES // 1024} KB"]
+    try:
+        root = ET.parse(path).getroot()
+    except ET.ParseError as error:
+        return [f"{where}: อ่านเป็น SVG ไม่ได้ ({error})"]
+    if local_name(root.tag) != "svg":
+        return [f"{where}: ไม่ใช่ไฟล์ SVG"]
+
+    errors = []
+    view_box = root.get("viewBox")
+    try:
+        if view_box:
+            _, _, width, height = (float(v) for v in re.split(r"[\s,]+", view_box.strip()))
+        else:
+            width = float(re.sub(r"px$", "", root.get("width", "")))
+            height = float(re.sub(r"px$", "", root.get("height", "")))
+        ratio = width / height
+        if abs(ratio - SCENE_RATIO) > 0.01:
+            errors.append(
+                f"{where}: สัดส่วน {width:g}×{height:g} = {ratio:.2f}:1 ต้องเป็น {SCENE_RATIO}:1 (เช่น 760×400)"
+            )
+    except (ValueError, ZeroDivisionError):
+        errors.append(f"{where}: ไม่มี viewBox หรือ width/height ที่อ่านได้")
+
+    found = set()
+    for element in root.iter():
+        tag = local_name(element.tag)
+        if tag.startswith("fe"):
+            tag = "filter"
+        if tag in FORBIDDEN:
+            found.add(tag)
+        if "filter" in element.attrib:
+            found.add("filter")
+    for tag in sorted(found):
+        errors.append(f"{where}: มี{FORBIDDEN[tag]}")
     return errors
 
 
-def check_version_bump(book, previous):
-    if not isinstance(previous, dict) or book == previous:
+def check_scenes(book_path, scenes):
+    """ทุกภาพที่บทต่าง ๆ ใช้ — คืน (ปัญหา, คำเตือน)"""
+    folder = os.path.join(os.path.dirname(os.path.abspath(book_path)), "scenes")
+    errors = []
+    for name in sorted(scenes):
+        errors += check_scene(os.path.join(folder, f"{name}.svg"), name)
+    warnings = []
+    if os.path.isdir(folder):
+        for file in sorted(os.listdir(folder)):
+            if file.endswith(".svg") and file[:-4] not in scenes:
+                warnings.append(f"scenes/{file}: ไม่มีบทไหนใช้ภาพนี้")
+    return errors, warnings
+
+
+def check_version_bump(book, previous, scenes_changed=False):
+    if not isinstance(previous, dict) or (book == previous and not scenes_changed):
         return []
     before = previous.get("version")
     after = book.get("version")
     if is_int(before) and is_int(after) and after <= before:
-        return [f"เนื้อหาเปลี่ยนแต่ version ไม่เพิ่ม ({before} → {after}) — แอปจะไม่ใช้ชุดนี้"]
+        what = "เนื้อหาหรือภาพ" if scenes_changed else "เนื้อหา"
+        return [f"{what}เปลี่ยนแต่ version ไม่เพิ่ม ({before} → {after}) — แอปจะไม่ใช้ชุดนี้"]
     return []
 
 
 def main(argv):
-    if len(argv) not in (2, 3):
+    scenes_changed = "--scenes-changed" in argv
+    args = [arg for arg in argv[1:] if arg != "--scenes-changed"]
+    if len(args) not in (1, 2):
         print(__doc__)
         return 2
     try:
-        book = load(argv[1])
+        book = load(args[0])
     except (OSError, ValueError) as error:
-        print(f"❌ อ่าน {argv[1]} ไม่ได้: {error}")
+        print(f"❌ อ่าน {args[0]} ไม่ได้: {error}")
         return 1
-    errors = check(book)
-    if len(argv) == 3:
+    errors, scenes = check(book)
+    scene_errors, warnings = check_scenes(args[0], scenes)
+    errors += scene_errors
+    if len(args) == 2:
         try:
-            errors += check_version_bump(book, load(argv[2]))
+            errors += check_version_bump(book, load(args[1]), scenes_changed)
         except (OSError, ValueError):
             pass  # รุ่นก่อนอ่านไม่ได้ — ข้ามการเทียบ version
+    for warning in warnings:
+        print(f"⚠️  {warning}")
     if errors:
         for error in errors:
             print(f"❌ {error}")
         return 1
-    print(f"✅ ผ่าน — version {book['version']}, {len(book['duas'])} บท")
+    print(f"✅ ผ่าน — version {book['version']}, {len(book['duas'])} บท, {len(scenes)} ภาพ")
     return 0
 
 
