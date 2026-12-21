@@ -1,11 +1,11 @@
 {
-  "version": 3,
+  "version": 4,
   "categories": [
     {
       "id": "daily",
       "th": "ประจำวัน",
       "en": "Daily",
-      "color": "#EFA9A8"
+      "color": "#A8CDEF"
     },
     {
       "id": "ramadan",
@@ -17,7 +17,7 @@
       "id": "heart",
       "th": "จิตใจ",
       "en": "The heart",
-      "color": "#B4A6E8"
+      "color": "#E8A6A6"
     }
   ],
   "duas": [
