@@ -61,6 +61,8 @@ def check(book):
     if not isinstance(duas, list) or not duas:
         return errors + ["duas ต้องเป็น list และมีอย่างน้อยหนึ่งบท"], {}
 
+    category_ids = check_categories(book.get("categories"), errors)
+
     ids = {}
     moments = {}
     scenes = {}
@@ -103,6 +105,10 @@ def check(book):
             else:
                 moments[moment] = index + 1
 
+        category = dua.get("category")
+        if category is not None and category not in category_ids:
+            errors.append(f'{where}: ไม่มีหมวด "{category}" ใน categories')
+
         scene = dua.get("scene")
         if scene is not None:
             if not isinstance(scene, str) or not SCENE_NAME.match(scene):
@@ -115,6 +121,29 @@ def check(book):
     if "iftar" not in moments:
         errors.append('ต้องมีบทที่ "moment": "iftar" (แจ้งเตือนละศีลอดใช้บทนี้)')
     return errors, scenes
+
+
+def check_categories(categories, errors):
+    """หมวด (ไม่ใส่ก็ได้) — คืน id ของหมวดทั้งหมด"""
+    if categories is None:
+        return set()
+    if not isinstance(categories, list):
+        errors.append("categories ต้องเป็น list")
+        return set()
+    ids = set()
+    for index, category in enumerate(categories):
+        where = f"หมวดที่ {index + 1}"
+        if not isinstance(category, dict) or not is_text(category.get("id")):
+            errors.append(f"{where}: ไม่มี id")
+            continue
+        where = f'{where} ("{category["id"]}")'
+        if category["id"] in ids:
+            errors.append(f"{where}: id ซ้ำ")
+        ids.add(category["id"])
+        for language in LANGUAGES:
+            if not is_text(category.get(language)):
+                errors.append(f"{where}: ไม่มีชื่อภาษา {language}")
+    return ids
 
 
 def local_name(tag):
