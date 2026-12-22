@@ -8,16 +8,16 @@
       "color": "#A8CDEF"
     },
     {
-      "id": "ramadan",
-      "th": "รอมฎอน",
-      "en": "Ramadan",
-      "color": "#FFD36B"
-    },
-    {
       "id": "heart",
       "th": "จิตใจ",
       "en": "The heart",
       "color": "#E8A6A6"
+    },
+    {
+      "id": "ramadan",
+      "th": "รอมฎอน",
+      "en": "Ramadan",
+      "color": "#FFD36B"
     }
   ],
   "duas": [
