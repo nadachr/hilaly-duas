@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "categories": [
     {
       "id": "daily",
@@ -137,6 +137,22 @@
         "title": "Dua for ease",
         "reading": "Allahumma la sahla illa ma ja'altahu sahla, wa anta taj'alul-hazna idha shi'ta sahla",
         "meaning": "O Allah, there is nothing easy except what You make easy, and You make the difficult easy if You will."
+      }
+    },
+    {
+      "id": "rain",
+      "scene": "rain",
+      "category": "heart",
+      "arabic": "اَللَّهُمَّ صَيِّبًا نَافِعًا",
+      "th": {
+        "title": "ดุอาอ์เมื่อฝนตก",
+        "reading": "อัลลอฮุมมะ ซ็อยยิบัน นาฟิอา",
+        "meaning": "โอ้อัลลอฮ์ ขอทรงประทานฝนที่ให้ประโยชน์"
+      },
+      "en": {
+        "title": "When it rains",
+        "reading": "Allahumma sayyiban nafi'a",
+        "meaning": "O Allah, (make it) a beneficial rain."
       }
     }
   ]
